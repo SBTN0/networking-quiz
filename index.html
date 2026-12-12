@@ -41,6 +41,17 @@
     .detail-cover{height:210px;border-radius:22px;background-size:cover;background-position:center;margin:10px 0 18px}
     .detail-title{font:800 27px/1.12 Manrope;letter-spacing:-1px;margin:0 0 12px}
     .wide{width:100%;padding:15px;margin-top:15px}
+    .saved-profile{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:16px}
+    .saved-head{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+    .saved-icon{width:48px;height:48px;border-radius:16px;background:#e1e9dc;display:grid;place-items:center;color:#4f684d;font-size:21px}
+    .saved-title{font:700 17px Manrope;margin:0 0 3px}
+    .status-pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;background:#e4ede1;color:#4b6848;padding:7px 10px;font-size:10px;font-weight:700;letter-spacing:.04em}
+    .summary-label{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:700;margin:17px 0 8px}
+    .summary-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .summary-chip{font-size:11px;color:#596453;background:#edf1e9;border-radius:30px;padding:7px 10px}
+    .event-status{border-radius:30px;background:#e4ede1;color:#4b6848;padding:9px 12px;font-size:11px;font-weight:700}
+    .already{background:#e8ebe5;color:#687164}
+    .profile-form[hidden],.profile-saved[hidden]{display:none!important}
     @media(min-width:520px){.app{padding-left:25px;padding-right:25px}.cover{height:190px}}
   </style>
 </head>
@@ -52,20 +63,7 @@
   </header>
 
   <main>
-    <section id="home" class="screen active">
-      <div class="eyebrow">ТВОЁ СЛЕДУЮЩЕЕ ЗНАКОМСТВО</div>
-      <h1>Люди ближе,<br>чем кажется.</h1>
-      <p class="intro">Находи единомышленников, открывай новые места и проводи время в хорошей компании.</p>
-      <div class="hero">
-        <div class="eyebrow">NETWORKING, BUT BETTER</div>
-        <h2>Не просто встречи.<br>Совпадения по интересам.</h2>
-        <p>Выбирай событие — остальное мы поможем организовать.</p>
-      </div>
-      <div class="section-head"><h2>Ближайшие события</h2><span>03 встречи</span></div>
-      <div id="homeEvents"></div>
-    </section>
-
-    <section id="events" class="screen">
+    <section id="events" class="screen active">
       <div class="eyebrow">ВЫБИРАЙ СВОЙ ФОРМАТ</div><h1>Афиша встреч.</h1>
       <p class="intro">Каждое событие — возможность познакомиться с интересными людьми.</p>
       <div id="allEvents"></div>
@@ -77,27 +75,50 @@
     </section>
 
     <section id="profile" class="screen">
-      <div class="eyebrow">НЕМНОГО О ТЕБЕ</div><h1>Твой профиль.</h1>
-      <p class="intro">Чем точнее мы узнаем твои интересы, тем лучше сможем подобрать компанию.</p>
-      <div class="panel">
-        <h3>Что тебе нравится?</h3><p class="muted">Можно выбрать несколько вариантов.</p>
-        <div class="chips" id="interests">
-          <button class="chip">Путешествия</button><button class="chip">Кино и сериалы</button><button class="chip">Настольные игры</button><button class="chip">Музыка</button><button class="chip">Спорт</button><button class="chip">Искусство</button><button class="chip">Технологии</button><button class="chip">Книги</button><button class="chip">Еда и гастрономия</button><button class="chip">Саморазвитие</button><button class="chip">Природа</button><button class="chip">Вечеринки</button>
+      <div class="eyebrow">НЕМНОГО О ТЕБЕ</div>
+      <h1>Твой профиль.</h1>
+      <p class="intro">Твои интересы помогают нам находить людей и события, которые тебе действительно близки.</p>
+
+      <div id="profileSaved" class="profile-saved" hidden>
+        <div class="saved-profile">
+          <div class="saved-head">
+            <div class="saved-icon">✓</div>
+            <div>
+              <div class="saved-title">Профиль сохранён</div>
+              <span class="status-pill">● ДАННЫЕ СОХРАНЕНЫ</span>
+            </div>
+          </div>
+          <div class="summary-label">Мои интересы</div>
+          <div class="summary-chips" id="savedInterests"></div>
+          <div class="summary-label">Мои цели</div>
+          <div class="summary-chips" id="savedGoals"></div>
+          <div class="summary-label">Комфортный формат</div>
+          <div class="summary-chips" id="savedFormats"></div>
+          <button class="primary wide" onclick="editProfile()">Редактировать профиль</button>
         </div>
       </div>
-      <div class="panel">
-        <h3>Зачем ты здесь?</h3><p class="muted">Выбери то, что сейчас ближе.</p>
-        <div class="chips" id="goals">
-          <button class="chip">Найти друзей</button><button class="chip">Расширить круг общения</button><button class="chip">Найти компанию для хобби</button><button class="chip">Попробовать новое</button><button class="chip">Профессиональный нетворкинг</button>
+
+      <div id="profileForm" class="profile-form">
+        <div class="panel">
+          <h3>Что тебе нравится?</h3><p class="muted">Можно выбрать несколько вариантов.</p>
+          <div class="chips" id="interests">
+            <button class="chip">Путешествия</button><button class="chip">Кино и сериалы</button><button class="chip">Настольные игры</button><button class="chip">Музыка</button><button class="chip">Спорт</button><button class="chip">Искусство</button><button class="chip">Технологии</button><button class="chip">Книги</button><button class="chip">Еда и гастрономия</button><button class="chip">Саморазвитие</button><button class="chip">Природа</button><button class="chip">Вечеринки</button>
+          </div>
         </div>
-      </div>
-      <div class="panel">
-        <h3>Какой формат тебе комфортен?</h3>
-        <div class="chips" id="formats">
-          <button class="chip">Небольшая компания</button><button class="chip">Большие мероприятия</button><button class="chip">Один на один</button><button class="chip">Не принципиально</button>
+        <div class="panel">
+          <h3>Зачем ты здесь?</h3><p class="muted">Выбери то, что сейчас ближе.</p>
+          <div class="chips" id="goals">
+            <button class="chip">Найти друзей</button><button class="chip">Расширить круг общения</button><button class="chip">Найти компанию для хобби</button><button class="chip">Попробовать новое</button><button class="chip">Профессиональный нетворкинг</button>
+          </div>
         </div>
+        <div class="panel">
+          <h3>Какой формат тебе комфортен?</h3>
+          <div class="chips" id="formats">
+            <button class="chip">Небольшая компания</button><button class="chip">Большие мероприятия</button><button class="chip">Один на один</button><button class="chip">Не принципиально</button>
+          </div>
+        </div>
+        <button class="primary wide" onclick="saveProfile()">Сохранить профиль</button>
       </div>
-      <button class="primary wide" onclick="saveProfile()">Сохранить профиль</button>
     </section>
 
     <section id="my" class="screen">
@@ -108,8 +129,7 @@
   </main>
 
   <nav class="tabs">
-    <button class="tab active" data-screen="home" onclick="show('home')">Главная</button>
-    <button class="tab" data-screen="events" onclick="show('events')">Афиша</button>
+    <button class="tab active" data-screen="events" onclick="show('events')">Афиша</button>
     <button class="tab" data-screen="profile" onclick="show('profile')">Профиль</button>
     <button class="tab" data-screen="my" onclick="show('my')">Мои встречи</button>
   </nav>
@@ -118,26 +138,180 @@
 
 <script>
 const tg = window.Telegram?.WebApp;
-tg?.ready(); tg?.expand();
+tg?.ready();
+tg?.expand();
+
 const user = tg?.initDataUnsafe?.user;
-if(user){document.getElementById('avatar').textContent=(user.first_name||'N').slice(0,1).toUpperCase();}
+if (user) document.getElementById('avatar').textContent = (user.first_name || 'N').slice(0, 1).toUpperCase();
+
 const events = [
  {id:'1',title:'Вечер настольных игр',date:'Суббота · 19:00',place:'Кафе «Игровая»',price:199,tag:'ИГРА И ОБЩЕНИЕ',desc:'Небольшие команды, новые знакомства и хорошие настольные игры. Можно прийти одному — компанию мы найдём.',image:'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&q=85'},
  {id:'2',title:'Квиз и новые знакомства',date:'Пятница · 20:00',place:'Бар «Пятый раунд»',price:249,tag:'ИНТЕЛЛЕКТУАЛЬНЫЙ ВЕЧЕР',desc:'Командная интеллектуальная игра и повод познакомиться с людьми, которым тоже нравится узнавать новое.',image:'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85'},
  {id:'3',title:'Уютный вечер знакомств',date:'Воскресенье · 17:00',place:'Кофейня «Точка встречи»',price:149,tag:'КАМЕРНАЯ ВСТРЕЧА',desc:'Камерная встреча, интересные вопросы и непринуждённое общение в небольшой компании.',image:'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85'}
 ];
-let selectedEvent=null, bookings=JSON.parse(localStorage.getItem('nq_bookings')||'[]');
-function card(e){return `<article class="event"><div class="cover" style="background-image:url('${e.image}')"><span class="tag">${e.tag}</span></div><div class="event-body"><h3>${e.title}</h3><div class="meta"><span>◷ ${e.date}</span><span>⌖ ${e.place}</span></div><p class="desc">${e.desc}</p><div class="event-foot"><span class="price">${e.price} ₽ <small style="font:400 10px 'DM Sans';color:#888">/ участие</small></span><button class="primary" onclick="openEvent('${e.id}')">Подробнее</button></div></div></article>`}
-function render(){document.getElementById('homeEvents').innerHTML=events.slice(0,2).map(card).join('');document.getElementById('allEvents').innerHTML=events.map(card).join('');renderBookings();}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.screen===id));if(id==='my')renderBookings();window.scrollTo({top:0,behavior:'smooth'});}
-function openEvent(id){selectedEvent=events.find(e=>e.id===id);show('detail');document.getElementById('detailContent').innerHTML=`<div class="detail-cover" style="background-image:url('${selectedEvent.image}')"></div><div class="eyebrow">${selectedEvent.tag}</div><h2 class="detail-title">${selectedEvent.title}</h2><div class="meta"><span>◷ ${selectedEvent.date}</span><span>⌖ ${selectedEvent.place}</span></div><div class="panel"><h3>О встрече</h3><p class="muted">${selectedEvent.desc}</p><p class="muted">Мы поможем познакомиться с участниками и найти общие темы для общения.</p></div><div class="event-foot"><span class="price">${selectedEvent.price} ₽</span><span class="muted">Демонстрационная оплата</span></div><button class="primary wide" onclick="book('${selectedEvent.id}')">Записаться на встречу</button>`;}
-function book(id){const e=events.find(x=>x.id===id);if(!bookings.includes(id)){bookings.push(id);localStorage.setItem('nq_bookings',JSON.stringify(bookings));}send({type:'booking',event_id:id});toast('Заявка отправлена в бот');renderBookings();show('my');}
-function renderBookings(){const target=document.getElementById('myEvents');if(!target)return;const list=events.filter(e=>bookings.includes(e.id));target.innerHTML=list.length?list.map(card).join(''):'<div class="empty">Здесь пока нет встреч.<br>Выбери событие в афише — и оно появится здесь.</div>';}
-function send(data){if(tg){tg.sendData(JSON.stringify(data));}else{console.log('Demo data:',data);}}
-function selected(group){return [...document.querySelectorAll(`#${group} .chip.selected`)].map(x=>x.textContent);}
-['interests','goals','formats'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(e.target.classList.contains('chip'))e.target.classList.toggle('selected');}));
-function saveProfile(){const data={type:'profile',interests:selected('interests'),goals:selected('goals'),formats:selected('formats')};if(!data.interests.length){toast('Выбери хотя бы один интерес');return;}send(data);localStorage.setItem('nq_profile',JSON.stringify(data));toast('Профиль отправлен!');}
-function toast(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300);}
+
+let selectedEvent = null;
+let bookings = JSON.parse(localStorage.getItem('nq_bookings') || '[]');
+let profile = JSON.parse(localStorage.getItem('nq_profile') || 'null');
+
+function card(e) {
+  const joined = bookings.includes(e.id);
+  return `<article class="event">
+    <div class="cover" style="background-image:url('${e.image}')"><span class="tag">${e.tag}</span></div>
+    <div class="event-body">
+      <h3>${e.title}</h3>
+      <div class="meta"><span>◷ ${e.date}</span><span>⌖ ${e.place}</span></div>
+      <p class="desc">${e.desc}</p>
+      <div class="event-foot">
+        <span class="price">${e.price} ₽ <small style="font:400 10px 'DM Sans';color:#888">/ участие</small></span>
+        ${joined ? '<span class="event-status">✓ УЧАСТВУЮ</span>' : `<button class="primary" onclick="openEvent('${e.id}')">Подробнее</button>`}
+      </div>
+    </div>
+  </article>`;
+}
+
+function render() {
+  document.getElementById('allEvents').innerHTML = events.map(card).join('');
+  renderBookings();
+  renderProfile();
+}
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.screen === id));
+  if (id === 'my') renderBookings();
+  if (id === 'profile') renderProfile();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openEvent(id) {
+  selectedEvent = events.find(e => e.id === id);
+  if (!selectedEvent) return;
+  show('detail');
+  const joined = bookings.includes(id);
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-cover" style="background-image:url('${selectedEvent.image}')"></div>
+    <div class="eyebrow">${selectedEvent.tag}</div>
+    <h2 class="detail-title">${selectedEvent.title}</h2>
+    <div class="meta"><span>◷ ${selectedEvent.date}</span><span>⌖ ${selectedEvent.place}</span></div>
+    <div class="panel"><h3>О встрече</h3><p class="muted">${selectedEvent.desc}</p><p class="muted">Мы поможем познакомиться с участниками и найти общие темы для общения.</p></div>
+    <div class="event-foot"><span class="price">${selectedEvent.price} ₽</span><span class="muted">Демонстрационная оплата</span></div>
+    ${joined
+      ? '<div class="empty" style="margin-top:16px">✓ Ты уже записан на эту встречу.<br>Она сохранена в разделе «Мои встречи».</div>'
+      : `<button class="primary wide" onclick="book('${selectedEvent.id}')">Записаться на встречу</button>`}`;
+}
+
+function book(id) {
+  if (bookings.includes(id)) {
+    toast('Ты уже записан на это мероприятие');
+    openEvent(id);
+    return;
+  }
+  bookings.push(id);
+  localStorage.setItem('nq_bookings', JSON.stringify(bookings));
+  const e = events.find(x => x.id === id);
+  send({type:'booking', event_id:id});
+  render();
+  show('my');
+  toast('Запись отправлена');
+}
+
+function renderBookings() {
+  const target = document.getElementById('myEvents');
+  if (!target) return;
+  const list = events.filter(e => bookings.includes(e.id));
+  target.innerHTML = list.length
+    ? list.map(card).join('')
+    : '<div class="empty">Здесь пока нет встреч.<br>Выбери событие в афише — и оно появится здесь.</div>';
+}
+
+function send(data) {
+  if (tg) tg.sendData(JSON.stringify(data));
+  else console.log('Demo data:', data);
+}
+
+function selected(group) {
+  return [...document.querySelectorAll(`#${group} .chip.selected`)].map(x => x.textContent);
+}
+
+['interests','goals','formats'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    if (e.target.classList.contains('chip')) e.target.classList.toggle('selected');
+  });
+});
+
+function renderProfile() {
+  const saved = document.getElementById('profileSaved');
+  const form = document.getElementById('profileForm');
+  if (!profile) {
+    saved.hidden = true;
+    form.hidden = false;
+    return;
+  }
+  saved.hidden = false;
+  form.hidden = true;
+  fillSummary('savedInterests', profile.interests);
+  fillSummary('savedGoals', profile.goals);
+  fillSummary('savedFormats', profile.formats);
+}
+
+function fillSummary(id, values) {
+  const el = document.getElementById(id);
+  const items = values || [];
+  el.innerHTML = items.length
+    ? items.map(v => `<span class="summary-chip">${escapeHtml(v)}</span>`).join('')
+    : '<span class="muted">Не указано</span>';
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function editProfile() {
+  document.getElementById('profileSaved').hidden = true;
+  document.getElementById('profileForm').hidden = false;
+  ['interests','goals','formats'].forEach(group => {
+    const values = profile?.[group] || [];
+    document.querySelectorAll(`#${group} .chip`).forEach(chip => {
+      chip.classList.toggle('selected', values.includes(chip.textContent));
+    });
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function saveProfile() {
+  const data = {
+    type:'profile',
+    interests:selected('interests'),
+    goals:selected('goals'),
+    formats:selected('formats')
+  };
+  if (!data.interests.length) {
+    toast('Выбери хотя бы один интерес');
+    return;
+  }
+  if (!data.goals.length) {
+    toast('Выбери хотя бы одну цель');
+    return;
+  }
+  if (!data.formats.length) {
+    toast('Выбери комфортный формат');
+    return;
+  }
+  profile = data;
+  localStorage.setItem('nq_profile', JSON.stringify(profile));
+  renderProfile();
+  send(data);
+  toast('Профиль сохранён');
+}
+
+function toast(text) {
+  const el = document.getElementById('toast');
+  el.textContent = text;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2300);
+}
+
 render();
 </script>
 </body>
